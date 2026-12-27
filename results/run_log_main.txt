@@ -1,0 +1,111 @@
+[1] analytic: reputation transient and stationary floor
+[
+ {
+  "p": 0.85,
+  "sd_mean": 0.049489029580977395,
+  "sd_p05": 0.04081705938461004,
+  "sd_pred": 0.050000000000000024,
+  "gap_mean": 0.07423354437146609
+ },
+ {
+  "p": 0.9,
+  "sd_mean": 0.04141214859414789,
+  "sd_p05": 0.031575534128659,
+  "sd_pred": 0.04200840252084031,
+  "gap_mean": 0.06211822289122184
+ },
+ {
+  "p": 0.95,
+  "sd_mean": 0.029725901348048672,
+  "sd_p05": 0.018604612638633,
+  "sd_pred": 0.030518396894653715,
+  "gap_mean": 0.04458885202207301
+ },
+ {
+  "p": 0.99,
+  "sd_mean": 0.011916083433482225,
+  "sd_p05": 0.0011377391741260912,
+  "sd_pred": 0.013932610920384732,
+  "gap_mean": 0.01787412515022334
+ }
+]
+[2] generating environments
+[3] main comparison (identical conditions, calibrated budgets)
+  [main] Static rule                  thr=(1.0000,1.0000) ASR_all=1.000 ben_rev=0.0000  (7s)
+  [main] Reputation (mean)            thr=(0.6105,0.8125) ASR_all=0.674 ben_rev=0.0191  (6s)
+  [main] Reputation (LCB)             thr=(0.7145,0.8952) ASR_all=0.674 ben_rev=0.0191  (7s)
+  [main] Anomaly-only (CUSUM)         thr=(0.0000,3.7042) ASR_all=0.041 ben_rev=0.0113  (33s)
+  [main] Averaging fusion             thr=(0.3602,0.5436) ASR_all=0.044 ben_rev=0.0178  (33s)
+  [main] Max fusion                   thr=(0.7146,0.8957) ASR_all=0.068 ben_rev=0.0191  (32s)
+  [main] Noisy-OR fusion              thr=(0.7166,0.8979) ASR_all=0.062 ben_rev=0.0190  (32s)
+  [main] CREST-v1 (submitted)         thr=(0.6333,0.9427) ASR_all=0.600 ben_rev=0.0187  (48s)
+  [main] CREST (proposed)             thr=(0.7214,0.9595) ASR_all=0.039 ben_rev=0.0180  (34s)
+/home/claude/r2/code/crest_v2_experiments.py:910: RuntimeWarning: Mean of empty slice
+  row[k] = dict(mean=float(np.nanmean(x)), sd=float(np.nanstd(x, ddof=1)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+[4] ablations
+  [abl] CREST (proposed)             thr=(0.7214,0.9595) ASR_all=0.039 ben_rev=0.0180  (34s)
+  [abl] - LCB (raw mean)             thr=(0.6181,0.9372) ASR_all=0.041 ben_rev=0.0180  (33s)
+  [abl] - onboarding prior           thr=(0.7146,0.8960) ASR_all=0.448 ben_rev=0.0181  (33s)
+  [abl] - gated update               thr=(0.7207,0.9518) ASR_all=0.040 ben_rev=0.0178  (33s)
+  [abl] - forgetting (nu=1)          thr=(0.7280,0.9896) ASR_all=0.039 ben_rev=0.0183  (34s)
+  [abl] post-update distance         thr=(0.7195,0.9397) ASR_all=0.041 ben_rev=0.0178  (48s)
+  [abl] - replication (local)        thr=(0.7984,0.9711) ASR_all=0.042 ben_rev=0.0153  (30s)
+  [abl] Shewhart T2 detector         thr=(0.7207,0.9455) ASR_all=0.039 ben_rev=0.0179  (33s)
+[5] detectors (anomaly-only, same budget)
+  [det] CUSUM (proposed)             thr=(0.0000,3.7042) ASR_all=0.041 ben_rev=0.0113  (32s)
+  [det] Hotelling T2 (Shewhart)      thr=(0.0000,3.3983) ASR_all=0.061 ben_rev=0.0107  (32s)
+  [det] MEWMA                        thr=(84.4823,200.5863) ASR_all=0.151 ben_rev=0.0238  (38s)
+  [det] Sliding-window T2            thr=(0.9198,4.5081) ASR_all=0.250 ben_rev=0.0180  (176s)
+  [det] v1 SPRT (reset)              thr=(0.5000,0.9433) ASR_all=0.627 ben_rev=0.0062  (47s)
+[6] warm-up duration bins
+[7] operating characteristic
+    CREST (proposed) [(0.004, 0.044), (0.008, 0.04), (0.018, 0.036), (0.047, 0.035), (0.097, 0.034)]
+    Averaging fusion [(0.004, 0.058), (0.008, 0.054), (0.017, 0.043), (0.046, 0.035), (0.097, 0.031)]
+    Max fusion [(0.004, 0.117), (0.009, 0.086), (0.018, 0.059), (0.049, 0.057), (0.102, 0.045)]
+    Noisy-OR fusion [(0.004, 0.08), (0.009, 0.066), (0.018, 0.058), (0.049, 0.053), (0.102, 0.035)]
+    CREST-v1 (submitted) [(0.004, 0.62), (0.009, 0.619), (0.018, 0.614), (0.047, 0.594), (0.098, 0.561)]
+    Anomaly-only (CUSUM) [(0.005, 0.051), (0.01, 0.04), (0.011, 0.039), (0.011, 0.039), (0.011, 0.039)]
+[8] strike severity sweep
+    CREST (proposed) [(0.1, 0.852), (0.15, 0.91), (0.2, 0.756), (0.25, 0.624), (0.3, 0.413), (0.4, 0.06), (0.6, 0.0), (0.8, 0.0)]
+    Averaging fusion [(0.1, 0.963), (0.15, 0.927), (0.2, 0.826), (0.25, 0.683), (0.3, 0.51), (0.4, 0.113), (0.6, 0.0), (0.8, 0.0)]
+    Max fusion [(0.1, 1.0), (0.15, 0.989), (0.2, 0.967), (0.25, 0.959), (0.3, 0.846), (0.4, 0.403), (0.6, 0.0), (0.8, 0.0)]
+    CREST-v1 (submitted) [(0.1, 0.852), (0.15, 0.82), (0.2, 0.652), (0.25, 0.441), (0.3, 0.443), (0.4, 0.647), (0.6, 0.907), (0.8, 0.957)]
+[9] ramp adversary
+/home/claude/r2/code/crest_v2_experiments.py:709: RuntimeWarning: Mean of empty slice
+  out["asr_all"] = float(np.nanmean([out["asr_wts"], out["asr_inj"], out["asr_drift"]]))
+    {'rate': 0.0002, 'detect_before_harm': 0.4600000000000001, 'asr': 0.14485519815051656, 'time_to_harm': 277.0}
+    {'rate': 0.0005, 'detect_before_harm': 0.345, 'asr': 0.048902630547148454, 'time_to_harm': 139.0}
+    {'rate': 0.001, 'detect_before_harm': 0.275, 'asr': 0.0260642882071861, 'time_to_harm': 93.5}
+    {'rate': 0.002, 'detect_before_harm': 0.265, 'asr': 0.010560270951653846, 'time_to_harm': 57.0}
+    {'rate': 0.004, 'detect_before_harm': 0.31, 'asr': 0.0027540532963739603, 'time_to_harm': 33.0}
+    {'rate': 0.008, 'detect_before_harm': 0.34, 'asr': 0.0011962012106791237, 'time_to_harm': 19.0}
+[10] CREST-DP
+    {'eps': 0.5, 'sigma': 17.24875904995554, 'sigma_classical_per_release': 13.703178618866172, 'lerr': 0.18479941868430455, 'lerr_sd': 0.0034285645588520213, 'asr': 0.04089392391954104, 'ben_review': 0.01910909090909091, 'ben_q': 0.12424242424242422, 'msgs': 11.0}
+    {'eps': 1.0, 'sigma': 9.15107398715162, 'sigma_classical_per_release': 6.851589309433086, 'lerr': 0.12853230030171478, 'lerr_sd': 0.0025703204038113625, 'asr': 0.03408653012176885, 'ben_review': 0.019116666666666664, 'ben_q': 0.14242424242424243, 'msgs': 11.0}
+    {'eps': 2.0, 'sigma': 4.8907335252058175, 'sigma_classical_per_release': 3.425794654716543, 'lerr': 0.08420526131116499, 'lerr_sd': 0.0018771881751837726, 'asr': 0.03332724409633524, 'ben_review': 0.018542424242424246, 'ben_q': 0.1484848484848485, 'msgs': 11.0}
+    {'eps': 4.0, 'sigma': 2.652042079071022, 'sigma_classical_per_release': 1.7128973273582715, 'lerr': 0.05675396284752131, 'lerr_sd': 0.0012315364789049494, 'asr': 0.036474642012229185, 'ben_review': 0.01810909090909091, 'ben_q': 0.16515151515151516, 'msgs': 11.0}
+    {'eps': 8.0, 'sigma': 1.4723353004545505, 'sigma_classical_per_release': 0.8564486636791357, 'lerr': 0.042070363346916245, 'lerr_sd': 0.0007894827682641554, 'asr': 0.03965798891966201, 'ben_review': 0.018186363636363632, 'ben_q': 0.16666666666666669, 'msgs': 11.0}
+    {'eps': inf, 'sigma': 0.0, 'sigma_classical_per_release': 0.0, 'lerr': 0.02759987456246093, 'lerr_sd': 0.0004225542845916385, 'asr': 0.03613382500804631, 'ben_review': 0.01720909090909091, 'ben_q': 0.15454545454545457, 'msgs': 11.0}
+[11] Byzantine site
+    honest {'asr': 0.036028259571630465, 'asr_drift': 0.0180847787148914, 'ben_review': 0.01753333333333333, 'ben_q': 0.15757575757575756}
+    byz-sum {'asr': 0.05201377528172171, 'asr_drift': 0.04604132584516512, 'ben_review': 0.0649378787878788, 'ben_q': 0.41818181818181815}
+    byz-median {'asr': 0.03677290663509777, 'asr_drift': 0.020318719905293298, 'ben_review': 0.02048787878787879, 'ben_q': 0.21969696969696967}
+    honest-median {'asr': 0.03607402480596972, 'asr_drift': 0.01822207441790915, 'ben_review': 0.01925909090909091, 'ben_q': 0.19545454545454546}
+[12] scalability
+    {'kind': 'd', 'd': 16, 'N': 50, 'us_per_decision': np.float64(13.334324199900037)}
+    {'kind': 'd', 'd': 32, 'N': 50, 'us_per_decision': np.float64(22.13117194996812)}
+    {'kind': 'd', 'd': 64, 'N': 50, 'us_per_decision': np.float64(42.024543800107494)}
+    {'kind': 'd', 'd': 128, 'N': 50, 'us_per_decision': np.float64(41.783707500053424)}
+    {'kind': 'd', 'd': 256, 'N': 50, 'us_per_decision': np.float64(169.1200043001345)}
+    {'kind': 'N', 'd': 16, 'N': 10, 'us_per_decision': np.float64(35.523364500932075), 'ms_per_step': 0.35523364500932075}
+    {'kind': 'N', 'd': 16, 'N': 50, 'us_per_decision': np.float64(12.980018799999016), 'ms_per_step': 0.6490009399999508}
+    {'kind': 'N', 'd': 16, 'N': 100, 'us_per_decision': np.float64(8.23389245015278), 'ms_per_step': 0.823389245015278}
+    {'kind': 'N', 'd': 16, 'N': 250, 'us_per_decision': np.float64(5.867517900023813), 'ms_per_step': 1.4668794750059533}
+    {'kind': 'N', 'd': 16, 'N': 500, 'us_per_decision': np.float64(4.718276019984842), 'ms_per_step': 2.359138009992421}
+    {'kind': 'single', 'd': 16, 'us_per_decision': 10.518621000073836}
+    {'kind': 'single', 'd': 64, 'us_per_decision': 26.416221500085157}
+    {'kind': 'single', 'd': 128, 'us_per_decision': 66.97909049989903}
+    {'kind': 'single', 'd': 256, 'us_per_decision': 308.6568835001345}
+done in 2247s
